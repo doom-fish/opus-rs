@@ -18,6 +18,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `Decoder::reset_state` clears the record of whether the decoder last used FEC.
 - Packet-loss concealment and FEC recovery produce exactly the requested
   duration. The whole output buffer was used as the frame size, so a
   5760-sample buffer gave 120 ms of concealment per lost 20 ms packet, and

@@ -234,7 +234,9 @@ impl Decoder {
     /// # Errors
     /// Returns an [`OpusError`] on a ctl failure.
     pub fn reset_state(&mut self) -> Result<()> {
-        self.ctl_set(sys::OPUS_RESET_STATE, 0)
+        self.ctl_set(sys::OPUS_RESET_STATE, 0)?;
+        self.last_fec_used = false;
+        Ok(())
     }
 }
 
